@@ -4,7 +4,9 @@
 
 Built for the **Qloo Agentic Hackathon 2026** · [MIT](LICENSE)
 
-**[▶ Open the live demo](https://cultural-elasticity-raulmermans-projects.vercel.app)**: no sign-up and no key. It runs real Qloo and Claude research within a free public evaluation allowance until 6 November 2026, 05:00 UTC. Two [recorded reports](#judge-ready-examples) open instantly and cost nothing.
+**[Explore the project demo](https://cultural-elasticity-raulmermans-projects.vercel.app)** · [Recorded research examples](#judge-ready-examples)
+
+The original hackathon's free live Qloo and Claude evaluation window ended on 6 November 2026 at 05:00 UTC. The recorded reports document the research workflow without requiring fresh provider calls. Current hosted availability and any renewed live evaluation allowance have not been independently verified.
 
 ![Patagonia's cultural fingerprint as a research network, built from live Qloo evidence (29 October 2026)](docs/media/hero-network.png)
 
@@ -202,7 +204,7 @@ pnpm test:e2e           # browser tests against a synthetic job API
 | Frontend | Vercel, `frontend/` | Builds from `main`. Server-only `BACKEND_URL` and `CE_INTERNAL_API_SECRET` |
 | Backend | Railway, `backend/Dockerfile` | Builds from `main`. One replica; PostgreSQL attached |
 
-GitHub `main` is the release source: a merge to `main` deploys both. The public evaluation is bounded by a durable global ceiling (1,000 Qloo calls and $5.00 of model usage), per-network quotas and an expiry, with a kill switch (`scripts/public-evaluation-close.sh`). Release policy: [docs/operations/DEPLOYMENT_RELEASE_CONTRACT.md](docs/operations/DEPLOYMENT_RELEASE_CONTRACT.md).
+GitHub `main` is the release source: a merge to `main` deploys both. The original hackathon public evaluation was bounded by a durable global ceiling (1,000 Qloo calls and $5.00 of model usage), per-network quotas and an expiry, with a kill switch (`scripts/public-evaluation-close.sh`). Release policy: [docs/operations/DEPLOYMENT_RELEASE_CONTRACT.md](docs/operations/DEPLOYMENT_RELEASE_CONTRACT.md).
 
 ## Limitations and research validity
 
@@ -211,7 +213,7 @@ GitHub `main` is the release source: a merge to `main` deploys both. The public 
 - **Qloo coverage decides what can be answered.** Some concepts have no Qloo representation, and many questions end as *Limited evidence* or *Not established comparatively*. The product reports that rather than guessing.
 - **Research value is still modest.** On real questions the agent mostly produces honest partial results and grounded negatives. A real *Cultural break* has not been demonstrated in a documented production run ([pre-registered attempt](docs/sprint-9m/CULTURAL_BREAK_PROTOCOL.md)). No independent human panel has rated the findings.
 - **In-process investigations.** Running investigations live in one backend process; a restart interrupts them. Saved research, brand scans, budgets and quotas are durable. Durable agent jobs with journal replay exist and recovered real live runs in Sprint 10D, but are not enabled in production.
-- **Speed and allowance.** Rate-limited Qloo calls make a scan take about a minute and an investigation 1–4 minutes. The public demo shares a capped budget; when it is used, the product says so and the recorded reports still open.
+- **Speed and allowance.** Rate-limited Qloo calls make a scan take about a minute and an investigation 1–4 minutes. The original public evaluation used a capped budget and expiry; the recorded reports were designed to remain available without fresh model or Qloo calls.
 - **No LLM-only comparison yet.** We make no measured claim that the Qloo route beats an LLM-only answer.
 
 ## Documentation
